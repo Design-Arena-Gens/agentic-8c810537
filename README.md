@@ -1,3 +1,46 @@
+## CV Summarizer & Google Sheets Export
+
+Web app to upload up to 100 CVs (PDF/DOCX/TXT), generate matched summaries using OpenAI, and append results to a Google Sheet.
+
+### Environment variables
+
+Create `.env` (or set in Vercel Project Settings):
+
+```
+OPENAI_API_KEY=sk-...
+GOOGLE_SERVICE_ACCOUNT_EMAIL=svc-name@project.iam.gserviceaccount.com
+GOOGLE_PRIVATE_KEY=-----BEGIN PRIVATE KEY-----\n...multiline...\n-----END PRIVATE KEY-----
+GOOGLE_SHEETS_ID=your_google_sheet_id
+```
+
+Notes:
+- The Google Sheet must be accessible by the service account email; share it with Editor permission.
+- `GOOGLE_PRIVATE_KEY` must preserve newlines as `\n` inside the env value.
+- If Google env vars are missing, the app still processes files and returns results in the UI; Sheets export is skipped.
+
+### Local development
+
+```
+npm install
+npm run dev
+```
+
+Open http://localhost:3000
+
+### Build
+
+```
+npm run build
+```
+
+### Deploy to Vercel
+
+```
+vercel deploy --prod --yes --token $VERCEL_TOKEN --name agentic-8c810537
+```
+
+Production URL: https://agentic-8c810537.vercel.app
+
 # AI-Generated Project
 
 This project was automatically generated using AI-powered code generation tools.
